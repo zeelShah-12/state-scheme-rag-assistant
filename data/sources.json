@@ -1,0 +1,397 @@
+{
+  "schemes": [
+    {
+      "id": "chiranjeevi",
+      "state": "Rajasthan",
+      "name_en": "Mukhyamantri Chiranjeevi Swasthya Bima Yojana (now Mukhyamantri Ayushman Arogya Yojana)",
+      "name_local": "मुख्यमंत्री चिरंजीवी स्वास्थ्य बीमा योजना",
+      "category": "Health Insurance",
+      "pdf_files": [
+        "chiranjeevi.pdf"
+      ],
+      "source_url": "https://mcdbysipf.rajasthan.gov.in/cms/public/uploads/file-4.pdf"
+    },
+    {
+      "id": "rajshri",
+      "state": "Rajasthan",
+      "name_en": "Mukhyamantri Rajshri Yojana",
+      "name_local": "मुख्यमंत्री राजश्री योजना",
+      "category": "Girl Child Welfare",
+      "pdf_files": [
+        "rajshri.pdf"
+      ],
+      "source_url": "https://dipradvt.rajasthan.gov.in/content/dam/dipr/OtherPublication/Pragatisheel_Rajasthan_Sept2018/Rajshree%20Yojana.pdf"
+    },
+    {
+      "id": "yuva_sambal",
+      "state": "Rajasthan",
+      "name_en": "Mukhyamantri Yuva Sambal Yojana",
+      "name_local": "मुख्यमंत्री युवा संबल योजना",
+      "category": "Unemployment Allowance",
+      "pdf_files": [
+        "yuva_sambal.pdf"
+      ],
+      "source_url": "https://sje.rajasthan.gov.in/Schemes/mukhyamantri_scheme.pdf"
+    },
+    {
+      "id": "palanhar",
+      "state": "Rajasthan",
+      "name_en": "Palanhar Yojana",
+      "name_local": "पालनहार योजना",
+      "category": "Child Welfare",
+      "source_url": "https://sje.rajasthan.gov.in/schemes/palanhar.html",
+      "documents": [
+        {
+          "file": "palanhar.pdf",
+          "source_url": "https://sje.rajasthan.gov.in/Uploads/Palanhar%20Citizen%20guidline%20for%20WEB.pdf"
+        },
+        {
+          "file": "palanhar_order_definition_2013.pdf",
+          "source_url": "https://sje.rajasthan.gov.in/schemes/Palanhar_Order260413_Definition.pdf"
+        },
+        {
+          "file": "palanhar_order_2013.pdf",
+          "source_url": "https://sje.rajasthan.gov.in/schemes/Palanhar_order_010513.pdf"
+        },
+        {
+          "file": "palanhar_rules_2022.pdf",
+          "source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202207071652526070.pdf"
+        },
+        {
+          "file": "palanhar_faq.pdf",
+          "source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402081648349801.pdf"
+        }
+      ]
+    },
+    {
+      "id": "devnarayan",
+      "state": "Rajasthan",
+      "name_en": "Devnarayan Yojana",
+      "name_local": "देवनारायण योजना",
+      "category": "Education (Tribal/Nomadic Girls)",
+      "pdf_files": [
+        "devnarayan.pdf"
+      ],
+      "source_url": "https://sje.rajasthan.gov.in/Schemes/DevnarayanScheme.pdf"
+    },
+    {
+      "id": "old_age_pension",
+      "state": "Rajasthan",
+      "name_en": "Old Age Pension Scheme (Rajasthan Social Security Old Age, Widow, Abandoned and Divorced Pension Rules, 2013)",
+      "name_local": "राजस्थान सामाजिक सुरक्षा वृद्धावस्था पेंशन नियम",
+      "category": "Elderly Welfare",
+      "pdf_files": [
+        "old_age_pension.pdf"
+      ],
+      "source_url": "https://sje.rajasthan.gov.in/schemes/State_OAP_Rules_2013.pdf"
+    },
+    {
+      "id": "igsrgy",
+      "state": "Rajasthan",
+      "name_en": "Indira Gandhi Shahri Rojgar Guarantee Yojana",
+      "name_local": "इंदिरा गांधी शहरी रोजगार गारंटी योजना",
+      "category": "Urban Employment",
+      "pdf_files": [
+        "igsrgy.pdf"
+      ],
+      "source_url": "https://lsg.urban.rajasthan.gov.in/content/dam/raj/udh/lsgs/lsg-jaipur/Order/ORDER2022/May/Approved%20guidelines%20irgy.pdf"
+    },
+    {
+      "id": "rrlm",
+      "state": "Rajasthan",
+      "name_en": "Rajasthan Rural Livelihood Mission (RGAVP / DAY-NRLM)",
+      "name_local": "राजस्थान ग्रामीण आजीविका मिशन",
+      "category": "Rural Livelihoods",
+      "pdf_files": [
+        "rrlm.pdf"
+      ],
+      "source_url": "https://rgavp.rajasthan.gov.in/Content/PagePDF/nrlm_note.pdf"
+    },
+    {
+      "id": "ma_yojana",
+      "state": "Gujarat",
+      "name_en": "Mukhyamantri Amrutam (MA) Yojana",
+      "name_local": "મુખ્યમંત્રી અમૃતમ યોજના",
+      "category": "Health Insurance",
+      "pdf_files": [
+        "ma_yojana.pdf"
+      ],
+      "source_url": "https://gujhealth.gujarat.gov.in/images/pdf/PPT_about_MA.pdf"
+    },
+    {
+      "id": "vahli_dikri_yojana",
+      "state": "Gujarat",
+      "name_en": "Vahli Dikri Yojana",
+      "name_local": "વહાલી દીકરી યોજના",
+      "category": "Girl Child Welfare",
+      "pdf_files": [
+        "vahli_dikri_yojana.pdf"
+      ],
+      "source_url": "https://wcd.gujarat.gov.in/uploads/pdf/GrsOVbv-WvZFqdsS9edQXVT0y2rMl4khC8O.pdf"
+    },
+    {
+      "id": "palak_mata_pita_yojana",
+      "state": "Gujarat",
+      "name_en": "Palak Mata-Pita Yojana",
+      "name_local": "પાલક માતા પિતા યોજના",
+      "category": "Child Welfare",
+      "pdf_files": [
+        "palak_mata_pita_yojana.pdf"
+      ],
+      "source_url": "https://sje.gujarat.gov.in/dsd/downloads/palak_mata_pita_form_n.pdf"
+    },
+    {
+      "id": "niradhar_vrudh_sahay_yojana",
+      "state": "Gujarat",
+      "name_en": "Niradhar Vrudh Sahay Yojana (Old Age Pension Scheme)",
+      "name_local": "નિરાધાર વૃદ્ધ સહાય યોજના",
+      "category": "Elderly Welfare",
+      "pdf_files": [
+        "niradhar_vrudh_sahay_yojana.pdf"
+      ],
+      "source_url": "https://revenuedepartment.gujarat.gov.in/downloads/niradh_vrudhha_nanakiy_sahay_39.pdf"
+    },
+    {
+      "id": "mcm_scholarship_sebc",
+      "state": "Gujarat",
+      "name_en": "Merit-cum-Means Scholarship for SEBC/OBC Students",
+      "name_local": "",
+      "category": "Education (Tribal/Nomadic Girls)",
+      "pdf_files": [
+        "mcm_scholarship_sebc.pdf"
+      ],
+      "source_url": "https://sje.gujarat.gov.in/ddcw/downloads/mcm_forms_new.pdf"
+    },
+    {
+      "id": "ayushman_bharat_mp_niramayam",
+      "state": "Madhya Pradesh",
+      "name_en": "Ayushman Bharat Madhya Pradesh Niramayam Yojana",
+      "name_local": "आयुष्मान भारत निरामयम् योजना",
+      "category": "Health Insurance",
+      "pdf_files": [
+        "ayushman_bharat_mp_niramayam.pdf"
+      ],
+      "source_url": "https://ayushmanbharat.mp.gov.in/uploads/media/AB-MP-Niramayam_FAQ_6Dec2019_pdf.pdf"
+    },
+    {
+      "id": "ladli_laxmi_yojana_mp",
+      "state": "Madhya Pradesh",
+      "name_en": "Mukhyamantri Ladli Laxmi Yojana",
+      "name_local": "मुख्यमंत्री लाड़ली लक्ष्मी योजना",
+      "category": "Girl Child Welfare",
+      "pdf_files": [
+        "ladli_laxmi_yojana_mp.pdf"
+      ],
+      "source_url": "https://mpwcdmis.gov.in/Downloads/LokSewaGuarantee/LLY_Format.pdf"
+    },
+    {
+      "id": "mukhyamantri_bal_ashirwad_yojana",
+      "state": "Madhya Pradesh",
+      "name_en": "Mukhyamantri Bal Ashirwad Yojana",
+      "name_local": "मुख्यमंत्री बाल आशीर्वाद योजना",
+      "category": "Child Welfare",
+      "pdf_files": [
+        "mukhyamantri_bal_ashirwad_yojana.pdf"
+      ],
+      "source_url": "https://mpwcdmis.gov.in/Downloads/ICPS_BalAshirwadYojna.pdf"
+    },
+    {
+      "id": "akanksha_yojana_mp_tribal",
+      "state": "Madhya Pradesh",
+      "name_en": "Akanksha Yojana (Coaching Scheme for Scheduled Tribe Students)",
+      "name_local": "आकांक्षा योजना",
+      "category": "Education (Tribal/Nomadic Girls)",
+      "pdf_files": [
+        "akanksha_yojana_mp_tribal.pdf"
+      ],
+      "source_url": "https://www.tribal.mp.gov.in/cms/Uploaded%20Document/Tender/24052018121633Akanksha_Yojna_RFP.pdf"
+    },
+    {
+      "id": "social_security_pension_mp",
+      "state": "Madhya Pradesh",
+      "name_en": "Samajik Suraksha Pension Yojana",
+      "name_local": "सामाजिक सुरक्षा पेंशन योजना",
+      "category": "Elderly Welfare",
+      "pdf_files": [
+        "social_security_pension_mp.pdf"
+      ],
+      "source_url": "https://socialjustice.mp.gov.in/uploads/schemes/Order__49.pdf"
+    },
+    {
+      "id": "rajiv_gandhi_scholarship_academic_excellence",
+      "state": "Rajasthan",
+      "name_en": "Rajiv Gandhi Scholarship for Academic Excellence",
+      "name_local": "राजीव गांधी स्कॉलरशिप फॉर एकेडमिक एक्सीलेंस योजना",
+      "category": "College Students / Higher Education",
+      "pdf_files": [
+        "rajiv_gandhi_scholarship_academic_excellence.pdf"
+      ],
+      "source_url": "https://sje.rajasthan.gov.in/Schemes/RajeevGandhiScheme_49049.pdf"
+    },
+    {
+      "id": "rajasthan_msme_policy_2024",
+      "state": "Rajasthan",
+      "name_en": "Rajasthan MSME Policy 2024",
+      "name_local": "राजस्थान एमएसएमई नीति 2024",
+      "category": "Startups / Entrepreneurship",
+      "pdf_files": [
+        "rajasthan_msme_policy_2024.pdf"
+      ],
+      "source_url": "https://istart.rajasthan.gov.in/public/Policies/2024/rajasthan-msme-policy-2024.pdf"
+    },
+    {
+      "id": "diggi_anudan_yojana",
+      "state": "Rajasthan",
+      "name_en": "Diggi (Farm Pond) Subsidy Scheme",
+      "name_local": "डिग्गी अनुदान योजना",
+      "category": "Farmer / Agriculture Support",
+      "pdf_files": [
+        "diggi_anudan_yojana.pdf"
+      ],
+      "source_url": "https://www.tourism.rajasthan.gov.in/content/dam/agriculture/Agriculture%20Department/ecitizen/guidelines/diggi.pdf"
+    },
+    {
+      "id": "rajasthan_skill_dev_employment_entrepreneurship_policy",
+      "state": "Rajasthan",
+      "name_en": "Rajasthan State Policy for Skill Development, Employment and Entrepreneurship",
+      "name_local": "",
+      "category": "Skill Development / Employment Training",
+      "pdf_files": [
+        "rajasthan_skill_dev_employment_entrepreneurship_policy.pdf"
+      ],
+      "source_url": "https://employment.livelihoods.rajasthan.gov.in/website/WebsiteDocs/documents/10456_0b3226cd-391e-4fc2-8472-c109f6809445Draft%20Skill%20Policy%2003.09_V17.pdf"
+    },
+    {
+      "id": "indira_mahila_shakti_udyam_protsahan_yojana",
+      "state": "Rajasthan",
+      "name_en": "Indira Mahila Shakti Udyam Protsahan Yojana (IMSUPY)",
+      "name_local": "इंदिरा महिला शक्ति उद्यम प्रोत्साहन योजना",
+      "category": "Women Entrepreneurship",
+      "pdf_files": [
+        "indira_mahila_shakti_udyam_protsahan_yojana.pdf"
+      ],
+      "source_url": "https://ssoapps.rajasthan.gov.in/imsupy/docs/IMSUPY_Manual.pdf"
+    },
+    {
+      "id": "disability_welfare_schemes_faq",
+      "state": "Rajasthan",
+      "name_en": "Disability Welfare Schemes FAQ (Social Justice & Empowerment Dept.)",
+      "name_local": "",
+      "category": "Disability Welfare",
+      "pdf_files": [
+        "disability_welfare_schemes_faq.pdf"
+      ],
+      "source_url": "https://sje.rajasthan.gov.in/schemes/dis_faq.pdf"
+    },
+    {
+      "id": "merit_cum_means_scholarship_gj",
+      "state": "Gujarat",
+      "name_en": "Merit-cum-Means Scholarship for Professional/Technical Courses",
+      "name_local": "",
+      "category": "College Students / Higher Education",
+      "pdf_files": [
+        "merit_cum_means_scholarship_gj.pdf"
+      ],
+      "source_url": "https://sje.gujarat.gov.in/ddcw/downloads/mcm_forms_new.pdf"
+    },
+    {
+      "id": "ssip_startup_policy",
+      "state": "Gujarat",
+      "name_en": "Student Start-up and Innovation Policy (SSIP)",
+      "name_local": "",
+      "category": "Startups / Entrepreneurship",
+      "pdf_files": [
+        "ssip_startup_policy.pdf"
+      ],
+      "source_url": "https://startup.gujarat.gov.in/files/2020/11/5aab2b79-a860-48fd-92fe-dfda98545927_2.pdf"
+    },
+    {
+      "id": "mukhyamantri_kisan_sahay_yojana",
+      "state": "Gujarat",
+      "name_en": "Mukhyamantri Kisan Sahay Yojana",
+      "name_local": "મુખ્યમંત્રી કિસાન સહાય યોજના",
+      "category": "Farmer / Agriculture Support",
+      "pdf_files": [
+        "mukhyamantri_kisan_sahay_yojana.pdf"
+      ],
+      "source_url": "https://agri.gujarat.gov.in/ViewFile?fileName=BPU15yCCFnFG3aU8EVKGJ7lSZqskxqNBMkB02hkwK3xjxS0FIVlkoJ3PP3vwU7uoxPLNn8IsxRWiZPbz5LCM2lXW8WzUyTJLiMEtqsXFxCO5E8tBU9YAFWrOcfP0yl70qIFEHASH__HASHEmx02b6BmJSiHASH_HASHevMw%3D%3D"
+    },
+    {
+      "id": "kaushalya_vardhan_kendra",
+      "state": "Gujarat",
+      "name_en": "Kaushalya Vardhan Kendra (KVK) Skill Development Scheme",
+      "name_local": "કૌશલ્ય વર્ધન કેન્દ્ર",
+      "category": "Skill Development / Employment Training",
+      "pdf_files": [
+        "kaushalya_vardhan_kendra.pdf"
+      ],
+      "source_url": "https://employment.gujarat.gov.in/images/publication/kvkliflet.pdf"
+    },
+    {
+      "id": "ddrs_disability_rehabilitation",
+      "state": "Gujarat",
+      "name_en": "Deendayal Disabled Rehabilitation Scheme (DDRS)",
+      "name_local": "",
+      "category": "Disability Welfare",
+      "pdf_files": [
+        "ddrs_disability_rehabilitation.pdf"
+      ],
+      "source_url": "https://sje.gujarat.gov.in/dsd/downloads/ddrs_scheme.pdf"
+    },
+    {
+      "id": "mp_startup_policy_2022",
+      "state": "Madhya Pradesh",
+      "name_en": "Madhya Pradesh Startup Policy and Implementation Scheme 2022",
+      "name_local": "मध्य प्रदेश स्टार्टअप नीति एवं कार्यान्वयन योजना 2022",
+      "category": "Startups / Entrepreneurship",
+      "pdf_files": [
+        "mp_startup_policy_2022.pdf"
+      ],
+      "source_url": "https://startup.mp.gov.in/uploads/media/Startup_Policy_2022_(eng).pdf"
+    },
+    {
+      "id": "mp_karj_mafi_yojana",
+      "state": "Madhya Pradesh",
+      "name_en": "Jai Kisan Fasal Rin Mafi (Crop Loan Waiver) Yojana",
+      "name_local": "किसान कर्ज माफी योजना (जय किसान फसल ऋण माफी योजना)",
+      "category": "Farmer / Agriculture Support",
+      "pdf_files": [
+        "mp_karj_mafi_yojana.pdf"
+      ],
+      "source_url": "https://mpkrishi.mp.gov.in/hindisite_New/pdfs/karjmafiyojna.pdf"
+    },
+    {
+      "id": "mp_mmsky_skill_development",
+      "state": "Madhya Pradesh",
+      "name_en": "Mukhyamantri Seekho Kamao Yojana",
+      "name_local": "मुख्यमंत्री सीखो कमाओ योजना",
+      "category": "Skill Development / Employment Training",
+      "pdf_files": [
+        "mp_mmsky_skill_development.pdf"
+      ],
+      "source_url": "https://mmsky.mp.gov.in/assetss/pdf/Sector%20and%20Course%20Mapping%20under%20MSKY.pdf"
+    },
+    {
+      "id": "mp_igndps_disability_pension",
+      "state": "Madhya Pradesh",
+      "name_en": "Indira Gandhi National Disability Pension Scheme (MP)",
+      "name_local": "इंदिरा गांधी राष्ट्रीय दिव्यांग पेंशन योजना",
+      "category": "Disability Welfare",
+      "pdf_files": [
+        "mp_igndps_disability_pension.pdf"
+      ],
+      "source_url": "https://socialjustice.mp.gov.in/uploads/schemes/7_4_IGNDPS_samadhan_1_day.pdf"
+    },
+    {
+      "id": "mp_mmjky_college_scholarship",
+      "state": "Madhya Pradesh",
+      "name_en": "Mukhyamantri Jan Kalyan (Shiksha Protsahan) Yojana Scholarship Rules",
+      "name_local": "मुख्यमंत्री जनकल्याण (शिक्षा प्रोत्साहन) योजना",
+      "category": "College Students / Higher Education",
+      "pdf_files": [
+        "mp_mmjky_college_scholarship.pdf"
+      ],
+      "source_url": "https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2025/MMJKY%20Scholarship%20Rule%20updated%20_c_14.pdf"
+    }
+  ]
+}

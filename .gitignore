@@ -1,0 +1,25 @@
+# secrets / per-deployment config
+.env
+frontend/config.js
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# generated data (regenerate via ingest/extract.py + ingest/build_index.py)
+data/extracted.json
+data/chroma/
+
+# editor / OS
+.idea/
+.vscode/
+.claude/
+Thumbs.db
+
+# Tesseract trained language data (18MB, reinstalled not sourced -- see README)
+tessdata/*.traineddata
+
+# workspace reference images, not app assets
+/1 project.jpg
+/inspo 1.jpg

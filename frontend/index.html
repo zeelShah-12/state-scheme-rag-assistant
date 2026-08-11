@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>State Scheme Assistant / राज्य योजना सहायक</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #04060d;
+    --bg-2: #070b16;
+    --panel: #0a0e1c;
+    --glass: rgba(255, 255, 255, 0.045);
+    --glass-strong: rgba(255, 255, 255, 0.07);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-soft: rgba(255, 255, 255, 0.055);
+    --text: #eef2ff;
+    --muted: #8891ab;
+    --muted-2: #5c6482;
+    --blue: #3b82f6;
+    --blue-bright: #60a5fa;
+    --blue-deep: #1d4ed8;
+    --cyan: #22d3ee;
+    --indigo: #818cf8;
+    --sky: #38bdf8;
+    --error: #fb7185;
+  }
+
+  * { box-sizing: border-box; }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(96, 165, 250, 0.4); }
+  * { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.12) transparent; }
+
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  h1, h2, h3, .brand-font { font-family: "Poppins", "Noto Sans", sans-serif; }
+
+  button { font-family: inherit; }
+  svg { display: block; }
+
+  /* ---------- Ambient background glow ---------- */
+  #glow-top, #glow-bottom {
+    position: fixed;
+    left: 0; right: 0;
+    height: 46vh;
+    pointer-events: none;
+    z-index: 0;
+  }
+  #glow-top {
+    top: 0;
+    background:
+      radial-gradient(ellipse 70% 100% at 50% 0%, rgba(59, 130, 246, 0.24), transparent 65%),
+      radial-gradient(ellipse 40% 60% at 20% -10%, rgba(34, 211, 238, 0.10), transparent 60%);
+  }
+  #glow-bottom {
+    bottom: 0;
+    background: radial-gradient(ellipse 80% 100% at 50% 100%, rgba(29, 78, 216, 0.28), transparent 65%);
+  }
+
+  /* ---------- Top nav ---------- */
+  #nav-wrap {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    padding: 0.9rem 1.2rem 0.3rem;
+    flex-shrink: 0;
+  }
+  #nav {
+    width: 100%;
+    max-width: 980px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: rgba(10, 14, 28, 0.65);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.5rem 0.6rem 0.5rem 0.85rem;
+  }
+  #brand { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
+  .mark {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--blue-bright), var(--blue-deep));
+    box-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
+  }
+  .mark svg { width: 16px; height: 16px; }
+  #brand-name { font-size: 0.92rem; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
+
+  .nav-actions { display: flex; align-items: center; gap: 0.4rem; }
+
+  .icon-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--blue-bright); background: rgba(59, 130, 246, 0.08); }
+  .icon-btn svg { width: 15px; height: 15px; }
+
+  #lang-select-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0 0.55rem 0 0.7rem;
+    height: 34px;
+  }
+  #lang-select-wrap svg { width: 13px; height: 13px; color: var(--muted); flex-shrink: 0; }
+  #lang-select {
+    appearance: none;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 0.75rem;
+    font-family: inherit;
+    padding: 0 1.1rem 0 0.4rem;
+    cursor: pointer;
+  }
+  #lang-select:focus { outline: none; }
+  #lang-select option { background: var(--panel); color: var(--text); }
+  #lang-select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
+    transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  /* ---------- Scheme drawer ---------- */
+  #sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 4, 10, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 40;
+  }
+  #sidebar-backdrop.open { display: block; }
+
+  #sidebar {
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    width: 320px;
+    max-width: 86vw;
+    background: rgba(7, 10, 20, 0.92);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid var(--border);
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+  #sidebar.open { transform: translateX(0); }
+
+  #sidebar-header {
+    padding: 1.1rem 1.1rem 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  #sidebar-title { font-size: 0.95rem; font-weight: 600; line-height: 1.2; }
+  #sidebar-subtitle { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+
+  #scheme-search-wrap { padding: 0.8rem 0.9rem 0; }
+  #scheme-search {
+    width: 100%;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.78rem;
+    font-family: inherit;
+  }
+  #scheme-search:focus { outline: none; border-color: var(--blue-bright); }
+  #scheme-search::placeholder { color: var(--muted-2); }
+
+  #scheme-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.85rem 0.9rem 1.2rem;
+  }
+  .state-group.hidden, .scheme-pill.hidden { display: none; }
+  .state-group { margin-bottom: 1.1rem; }
+  .state-group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.3rem 0.5rem;
+    font-weight: 600;
+  }
+  .state-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 8px currentColor; }
+  .scheme-pill {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text);
+    padding: 0.55rem 0.65rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    line-height: 1.35;
+    margin-bottom: 2px;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  }
+  .scheme-pill:hover { background: var(--glass); border-color: var(--border); }
+  .scheme-pill:active { transform: scale(0.98); }
+  .scheme-pill.selected { background: rgba(59, 130, 246, 0.12); border-color: rgba(96, 165, 250, 0.45); }
+  .scheme-pill .category-badge {
+    display: block;
+    width: fit-content;
+    font-size: 0.65rem;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-soft);
+    padding: 0.12rem 0.45rem;
+    border-radius: 20px;
+    margin-top: 0.35rem;
+  }
+  .sidebar-empty { color: var(--muted); font-size: 0.78rem; padding: 0.6rem; line-height: 1.5; }
+
+  /* ---------- Main ---------- */
+  #main {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  #chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.2rem 1.4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* ---------- Welcome / hero ---------- */
+  #welcome {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.4rem;
+    padding: 1rem;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  #welcome h1 {
+    font-size: clamp(1.5rem, 4vw, 2.15rem);
+    line-height: 1.25;
+    margin: 0 0 0.6rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  #welcome h1 .accent { color: var(--text); }
+  #welcome-sub {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin: 0 0 1.6rem;
+    max-width: 480px;
+    line-height: 1.55;
+  }
+
+  .orb {
+    position: relative;
+    width: 168px;
+    height: 168px;
+    margin-bottom: 1.6rem;
+    display: grid;
+    place-items: center;
+  }
+  .orb::before {
+    content: "";
+    position: absolute;
+    inset: -34px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.35), transparent 70%);
+    filter: blur(6px);
+    animation: orb-pulse 3.6s ease-in-out infinite;
+  }
+  .orb-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      repeating-radial-gradient(circle at 40% 35%, rgba(148, 197, 255, 0.22) 0 1px, transparent 1px 5px),
+      radial-gradient(circle at 35% 30%, rgba(148, 197, 255, 0.55), rgba(59, 130, 246, 0.28) 38%, rgba(10, 14, 28, 0) 72%);
+    box-shadow: 0 0 70px 12px rgba(59, 130, 246, 0.35), inset 0 0 40px rgba(59, 130, 246, 0.2);
+    animation: orb-spin 22s linear infinite;
+  }
+  .orb-ring.reverse {
+    inset: 14px;
+    animation-duration: 16s;
+    animation-direction: reverse;
+    opacity: 0.7;
+  }
+  .orb-core {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fff, var(--blue-bright) 70%);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5), 0 0 60px rgba(59, 130, 246, 0.6);
+    display: grid;
+    place-items: center;
+  }
+  .orb-core svg { width: 22px; height: 22px; }
+  @keyframes orb-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes orb-pulse { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+
+  #welcome-cta {
+    background: linear-gradient(135deg, var(--blue-bright), var(--blue-deep));
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 0.65rem 1.4rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 0 24px rgba(59, 130, 246, 0.45);
+    margin-bottom: 1.8rem;
+    transition: transform 0.12s, box-shadow 0.15s;
+  }
+  #welcome-cta:hover { box-shadow: 0 0 32px rgba(59, 130, 246, 0.65); }
+  #welcome-cta:active { transform: scale(0.97); }
+
+  #welcome-chips { display: flex; flex-wrap: wrap; gap: 0.55rem; justify-content: center; }
+  .welcome-chip {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  }
+  .welcome-chip:hover { border-color: var(--blue-bright); background: rgba(59, 130, 246, 0.1); }
+  .welcome-chip:active { transform: scale(0.97); }
+
+  /* ---------- Messages ---------- */
+  .msg { display: flex; gap: 0.65rem; max-width: 92%; animation: rise 0.25s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+  .msg.bot { align-self: flex-start; }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    margin-top: 2px;
+  }
+  .msg.bot .avatar {
+    background: linear-gradient(145deg, #fff, var(--blue-bright) 70%);
+    box-shadow: 0 0 14px rgba(59, 130, 246, 0.5);
+  }
+  .msg.bot .avatar svg { width: 13px; height: 13px; }
+  .msg.user .avatar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .msg-body { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+  .msg.user .msg-body { align-items: flex-end; }
+
+  .bubble {
+    padding: 0.75rem 1rem;
+    border-radius: 16px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    font-size: 0.92rem;
+  }
+  .msg.user .bubble {
+    background: linear-gradient(135deg, var(--blue-bright), var(--blue-deep));
+    color: #fff;
+    border-bottom-right-radius: 4px;
+    font-weight: 500;
+  }
+  .msg.bot .bubble {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    border-bottom-left-radius: 4px;
+  }
+
+  .citations { display: flex; flex-direction: column; gap: 0.55rem; width: 100%; }
+  .citation {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-soft);
+    border-left: 3px solid var(--blue-bright);
+    border-radius: 12px;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.79rem;
+    color: var(--muted);
+  }
+  .citation.state-Gujarat { border-left-color: var(--cyan); }
+  .citation.state-Madhya-Pradesh { border-left-color: var(--indigo); }
+  .citation.state-Maharashtra { border-left-color: var(--sky); }
+  .citation .scheme-name { color: var(--text); font-weight: 600; margin-bottom: 0.3rem; font-size: 0.82rem; }
+  .citation .quote {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.35rem 0;
+    border-left: 2px solid var(--border);
+    padding-left: 0.6rem;
+  }
+  .citation a { color: var(--blue-bright); text-decoration: none; }
+  .citation a:hover { text-decoration: underline; }
+
+  .typing-dots { display: inline-flex; gap: 4px; align-items: center; padding: 0.2rem 0; }
+  .typing-dots span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue-bright);
+    animation: bounce 1.2s infinite ease-in-out;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes bounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+  .error { color: var(--error); }
+
+  /* ---------- Input bar ---------- */
+  #input-bar-wrap {
+    position: relative;
+    z-index: 5;
+    padding: 0 1.4rem 1.3rem;
+    flex-shrink: 0;
+  }
+  #input-bar {
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(10, 14, 28, 0.75);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 0.4rem 0.4rem 0.4rem 1.1rem;
+  }
+  #input-bar:focus-within { border-color: var(--blue-bright); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+  #question {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 0.6rem 0;
+    font-size: 0.92rem;
+    resize: none;
+    font-family: inherit;
+    max-height: 140px;
+  }
+  #question:focus { outline: none; }
+  #question::placeholder { color: var(--muted-2); }
+  #send {
+    background: linear-gradient(135deg, var(--blue-bright), var(--blue-deep));
+    color: #fff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(59, 130, 246, 0.45);
+  }
+  #send svg { width: 17px; height: 17px; }
+  #send:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+
+  #mic {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  #mic:hover { color: var(--text); border-color: var(--blue-bright); background: rgba(59, 130, 246, 0.08); }
+  #mic svg { width: 16px; height: 16px; }
+  #mic.recording {
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--error), #f43f5e);
+    box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.55);
+    animation: mic-pulse 1.4s ease-out infinite;
+  }
+  #mic:disabled { opacity: 0.4; cursor: not-allowed; }
+  @keyframes mic-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.55); }
+    70% { box-shadow: 0 0 0 12px rgba(251, 113, 133, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0); }
+  }
+  #mic-status {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--muted);
+    max-width: 860px;
+    margin: 0 auto;
+    padding-top: 0.4rem;
+    min-height: 1.1em;
+  }
+  #mic-status.error { color: var(--error); }
+
+  @media (max-width: 860px) {
+    #brand-name { display: none; }
+    #nav { padding: 0.45rem 0.5rem 0.45rem 0.6rem; }
+    #chat { padding: 1rem 1rem 1.2rem; }
+    #input-bar-wrap { padding: 0 1rem 1rem; }
+    #welcome h1 { font-size: 1.35rem; }
+    .orb { width: 130px; height: 130px; }
+    .orb-core { width: 44px; height: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="glow-top"></div>
+<div id="glow-bottom"></div>
+
+<div id="sidebar-backdrop"></div>
+<aside id="sidebar">
+  <div id="sidebar-header">
+    <div>
+      <div id="sidebar-title">Browse Schemes</div>
+      <div id="sidebar-subtitle">Tap a scheme to ask about it</div>
+    </div>
+    <button class="icon-btn" id="sidebar-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+    </button>
+  </div>
+  <div id="scheme-search-wrap">
+    <input id="scheme-search" type="text" placeholder="Search schemes or categories..." />
+  </div>
+  <div id="scheme-list">
+    <div class="sidebar-empty" id="scheme-list-status">Loading schemes...</div>
+  </div>
+</aside>
+
+<div id="nav-wrap">
+  <nav id="nav">
+    <div id="brand">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#04060d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.8 5.6L19 10l-5.2 1.4L12 17l-1.8-5.6L5 10l5.2-1.4L12 3z"/>
+        </svg>
+      </div>
+      <span id="brand-name" class="brand-font">Scheme Assistant</span>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="sidebar-toggle" aria-label="Browse schemes" title="Browse schemes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <button class="icon-btn" id="clear-chat" aria-label="Clear chat" title="Clear chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></svg>
+      </button>
+      <div id="lang-select-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
+        <select id="lang-select">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="gu">ગુજરાતી</option>
+          <option value="mr">मराठी</option>
+          <option value="ta">தமிழ்</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<div id="main">
+  <div id="chat">
+    <div id="welcome">
+      <div class="orb">
+        <div class="orb-ring"></div>
+        <div class="orb-ring reverse"></div>
+        <div class="orb-core">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#04060d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.8 5.6L19 10l-5.2 1.4L12 17l-1.8-5.6L5 10l5.2-1.4L12 3z"/>
+          </svg>
+        </div>
+      </div>
+      <h1 id="title" class="brand-font"></h1>
+      <p id="welcome-sub"></p>
+      <button id="welcome-cta"></button>
+      <div id="welcome-chips"></div>
+    </div>
+  </div>
+
+  <div id="input-bar-wrap">
+    <div id="input-bar">
+      <button id="mic" aria-label="Record a question" title="Record a question">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+      </button>
+      <textarea id="question" rows="1" placeholder="Ask about a state government scheme..."></textarea>
+      <button id="send" aria-label="Send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </button>
+    </div>
+    <div id="mic-status"></div>
+  </div>
+</div>
+
+<!-- Optional: copy config.example.js to config.js and set window.API_URL to
+     your deployed backend before deploying this frontend (e.g. to Netlify).
+     Harmless 404 if the file doesn't exist -- API_URL falls back to localhost. -->
+<script src="config.js" onerror="void 0"></script>
+<script>
+const API_URL = window.API_URL || "http://localhost:8000/query";
+const API_BASE = API_URL.replace(/\/query$/, "");
+
+const BOT_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#04060d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.6L19 10l-5.2 1.4L12 17l-1.8-5.6L5 10l5.2-1.4L12 3z"/></svg>`;
+
+const STATE_ORDER = ["Rajasthan", "Gujarat", "Madhya Pradesh", "Maharashtra"];
+const STATE_COLOR_VAR = {
+  Rajasthan: "var(--blue-bright)",
+  Gujarat: "var(--cyan)",
+  "Madhya Pradesh": "var(--indigo)",
+  Maharashtra: "var(--sky)",
+};
+
+const strings = {
+  en: {
+    title: "Ask Anything. <span class=\"accent\">Answered</span> with Proof.",
+    subtitle: "Citation-first answers from official scheme documents · Rajasthan, Gujarat, Madhya Pradesh",
+    placeholder: "Ask about a state government scheme...",
+    send: "Send",
+    error: "Something went wrong. Please try again.",
+    page: "Page",
+    sidebarTitle: "Browse Schemes",
+    sidebarSubtitle: "Tap a scheme to ask about it",
+    sidebarEmpty: "Couldn't load the scheme list.",
+    searchPlaceholder: "Search schemes or categories...",
+    noResults: "No matching schemes.",
+    welcomeCta: "Ask a Question",
+    chips: [
+      "What is the age eligibility for the Old Age Pension scheme?",
+      "What benefits does the Palanhar Yojana provide?",
+      "मुख्यमंत्री राजश्री योजना के तहत कितनी राशि मिलती है?",
+      "What support is available for startups in Gujarat?",
+    ],
+    askAbout: (name) => `Tell me about ${name}.`,
+    mic: { start: "Tap the mic and ask your question out loud.", recording: "Listening... tap again to stop.", transcribing: "Transcribing...", denied: "Microphone access was denied.", unsupported: "Voice input isn't supported in this browser.", noSpeech: "No speech detected. Try again." },
+  },
+  hi: {
+    title: "कुछ भी पूछें। <span class=\"accent\">प्रमाण</span> के साथ उत्तर।",
+    subtitle: "आधिकारिक योजना दस्तावेज़ों से प्रमाण-सहित उत्तर · राजस्थान, गुजरात, मध्य प्रदेश",
+    placeholder: "किसी राज्य सरकार की योजना के बारे में पूछें...",
+    send: "भेजें",
+    error: "कुछ गड़बड़ हो गई। कृपया पुनः प्रयास करें।",
+    page: "पृष्ठ",
+    sidebarTitle: "योजनाएं देखें",
+    sidebarSubtitle: "किसी योजना पर टैप करें",
+    sidebarEmpty: "योजना सूची लोड नहीं हो सकी।",
+    searchPlaceholder: "योजना या श्रेणी खोजें...",
+    noResults: "कोई मेल खाती योजना नहीं मिली।",
+    welcomeCta: "सवाल पूछें",
+    chips: [
+      "वृद्धावस्था पेंशन योजना के लिए आयु पात्रता क्या है?",
+      "पालनहार योजना क्या लाभ प्रदान करती है?",
+      "मुख्यमंत्री राजश्री योजना के तहत कितनी राशि मिलती है?",
+      "गुजरात में स्टार्टअप के लिए क्या सहायता उपलब्ध है?",
+    ],
+    askAbout: (name) => `${name} के बारे में बताएं।`,
+    mic: { start: "माइक पर टैप करें और अपना सवाल बोलें।", recording: "सुन रहे हैं... रोकने के लिए फिर टैप करें।", transcribing: "ट्रांसक्राइब हो रहा है...", denied: "माइक्रोफ़ोन एक्सेस अस्वीकृत कर दिया गया।", unsupported: "इस ब्राउज़र में वॉइस इनपुट समर्थित नहीं है।", noSpeech: "कोई आवाज़ नहीं मिली। फिर से प्रयास करें।" },
+  },
+  gu: {
+    title: "કંઈ પણ પૂછો. <span class=\"accent\">પુરાવા</span> સાથે જવાબ મેળવો.",
+    subtitle: "સત્તાવાર યોજના દસ્તાવેજોમાંથી પુરાવા સાથેના જવાબો · રાજસ્થાન, ગુજરાત, મધ્ય પ્રદેશ",
+    placeholder: "રાજ્ય સરકારની યોજના વિશે પૂછો...",
+    send: "મોકલો",
+    error: "કંઈક ખોટું થયું. કૃપા કરી ફરી પ્રયાસ કરો.",
+    page: "પૃષ્ઠ",
+    sidebarTitle: "યોજનાઓ જુઓ",
+    sidebarSubtitle: "કોઈ યોજના પર ટૅપ કરો",
+    sidebarEmpty: "યોજના યાદી લોડ થઈ શકી નહીં.",
+    searchPlaceholder: "યોજના અથવા શ્રેણી શોધો...",
+    noResults: "કોઈ મેળ ખાતી યોજના નથી.",
+    welcomeCta: "પ્રશ્ન પૂછો",
+    chips: [
+      "વૃદ્ધાવસ્થા પેન્શન યોજના માટે વયની પાત્રતા શું છે?",
+      "પાલનહાર યોજના શું લાભો આપે છે?",
+      "મુખ્યમંત્રી રાજશ્રી યોજના હેઠળ કેટલી રકમ મળે છે?",
+      "ગુજરાતમાં સ્ટાર્ટઅપ્સ માટે કઈ સહાય ઉપલબ્ધ છે?",
+    ],
+    askAbout: (name) => `${name} વિશે જણાવો.`,
+    mic: { start: "માઇક પર ટૅપ કરો અને તમારો પ્રશ્ન બોલો.", recording: "સાંભળી રહ્યાં છીએ... રોકવા માટે ફરી ટૅપ કરો.", transcribing: "ટ્રાન્સક્રાઇબ થઈ રહ્યું છે...", denied: "માઇક્રોફોન ઍક્સેસ નકારવામાં આવ્યો.", unsupported: "આ બ્રાઉઝરમાં વૉઇસ ઇનપુટ સપોર્ટેડ નથી.", noSpeech: "કોઈ અવાજ મળ્યો નહીં. ફરી પ્રયાસ કરો." },
+  },
+  mr: {
+    title: "काहीही विचारा. <span class=\"accent\">पुराव्यासह</span> उत्तर मिळवा.",
+    subtitle: "अधिकृत योजना कागदपत्रांवरून पुराव्यासह उत्तरे · राजस्थान, गुजरात, मध्य प्रदेश",
+    placeholder: "राज्य सरकारच्या योजनेबद्दल विचारा...",
+    send: "पाठवा",
+    error: "काहीतरी चूक झाली. कृपया पुन्हा प्रयत्न करा.",
+    page: "पृष्ठ",
+    sidebarTitle: "योजना पहा",
+    sidebarSubtitle: "एखाद्या योजनेवर टॅप करा",
+    sidebarEmpty: "योजना यादी लोड होऊ शकली नाही.",
+    searchPlaceholder: "योजना किंवा श्रेणी शोधा...",
+    noResults: "जुळणारी योजना नाही.",
+    welcomeCta: "प्रश्न विचारा",
+    chips: [
+      "वृद्धापकाळ निवृत्तिवेतन योजनेसाठी वयाची पात्रता काय आहे?",
+      "पालनहार योजनेचे कोणते फायदे आहेत?",
+      "मुख्यमंत्री राजश्री योजनेअंतर्गत किती रक्कम मिळते?",
+      "गुजरातमधील स्टार्टअपसाठी कोणती मदत उपलब्ध आहे?",
+    ],
+    askAbout: (name) => `${name} बद्दल सांगा.`,
+    mic: { start: "माइकवर टॅप करा आणि तुमचा प्रश्न बोला.", recording: "ऐकत आहोत... थांबवण्यासाठी पुन्हा टॅप करा.", transcribing: "ट्रान्सक्राइब होत आहे...", denied: "मायक्रोफोन प्रवेश नाकारला गेला.", unsupported: "या ब्राउझरमध्ये व्हॉइस इनपुट समर्थित नाही.", noSpeech: "आवाज आढळला नाही. पुन्हा प्रयत्न करा." },
+  },
+  ta: {
+    title: "எதுவும் கேளுங்கள். <span class=\"accent\">ஆதாரத்துடன்</span> பதில் பெறுங்கள்.",
+    subtitle: "அரசு அதிகாரப்பூர்வ ஆவணங்களிலிருந்து ஆதாரத்துடன் கூடிய பதில்கள் · ராஜஸ்தான், குஜராத், மத்தியப் பிரதேசம்",
+    placeholder: "மாநில அரசு திட்டம் பற்றி கேளுங்கள்...",
+    send: "அனுப்பு",
+    error: "ஏதோ தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்.",
+    page: "பக்கம்",
+    sidebarTitle: "திட்டங்களைப் பார்க்கவும்",
+    sidebarSubtitle: "ஒரு திட்டத்தைத் தட்டவும்",
+    sidebarEmpty: "திட்டப் பட்டியலை ஏற்ற முடியவில்லை.",
+    searchPlaceholder: "திட்டங்கள் அல்லது வகைகளைத் தேடுங்கள்...",
+    noResults: "பொருந்தும் திட்டங்கள் இல்லை.",
+    welcomeCta: "கேள்வி கேளுங்கள்",
+    chips: [
+      "முதுமை ஓய்வூதியத் திட்டத்திற்கான வயது தகுதி என்ன?",
+      "பாலன்ஹார் யோஜனா என்ன பலன்களை வழங்குகிறது?",
+      "முக்கியமந்திரி ராஜஸ்ரீ யோஜனா கீழ் எவ்வளவு தொகை கிடைக்கும்?",
+      "குஜராத்தில் ஸ்டார்ட்அப்களுக்கு என்ன உதவி கிடைக்கிறது?",
+    ],
+    askAbout: (name) => `${name} பற்றி சொல்லுங்கள்.`,
+    mic: { start: "மைக்கைத் தட்டி உங்கள் கேள்வியைப் பேசுங்கள்.", recording: "கேட்கிறோம்... நிறுத்த மீண்டும் தட்டவும்.", transcribing: "படியெடுக்கப்படுகிறது...", denied: "மைக்ரோஃபோன் அணுகல் மறுக்கப்பட்டது.", unsupported: "இந்த உலாவியில் குரல் உள்ளீடு ஆதரிக்கப்படவில்லை.", noSpeech: "பேச்சு கண்டறியப்படவில்லை. மீண்டும் முயற்சிக்கவும்." },
+  },
+};
+
+let currentLang = "en";
+
+const chatEl = document.getElementById("chat");
+const questionEl = document.getElementById("question");
+const sendBtn = document.getElementById("send");
+const titleEl = document.getElementById("title");
+const clearBtn = document.getElementById("clear-chat");
+const sidebarTitleEl = document.getElementById("sidebar-title");
+const sidebarSubtitleEl = document.getElementById("sidebar-subtitle");
+const schemeListEl = document.getElementById("scheme-list");
+const schemeSearchEl = document.getElementById("scheme-search");
+const welcomeEl = document.getElementById("welcome");
+const welcomeSubEl = document.getElementById("welcome-sub");
+const welcomeCtaEl = document.getElementById("welcome-cta");
+const welcomeChipsEl = document.getElementById("welcome-chips");
+const sidebarEl = document.getElementById("sidebar");
+const sidebarToggleBtn = document.getElementById("sidebar-toggle");
+const sidebarCloseBtn = document.getElementById("sidebar-close");
+const sidebarBackdropEl = document.getElementById("sidebar-backdrop");
+const langSelectEl = document.getElementById("lang-select");
+const micBtn = document.getElementById("mic");
+const micStatusEl = document.getElementById("mic-status");
+
+const HISTORY_KEY = "schemeAssistant.chatHistory";
+const LANG_KEY = "schemeAssistant.lang";
+const DRAFT_KEY = "schemeAssistant.draft";
+
+function loadHistory() {
+  try {
+    return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory(history) {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  } catch {
+    // localStorage unavailable (e.g. private browsing) -- history just won't persist.
+  }
+}
+
+function appendToHistory(entry) {
+  const history = loadHistory();
+  history.push(entry);
+  saveHistory(history);
+}
+
+function hideWelcome() {
+  if (welcomeEl.parentElement) welcomeEl.remove();
+}
+function showWelcome() {
+  if (!welcomeEl.parentElement) chatEl.appendChild(welcomeEl);
+}
+
+clearBtn.addEventListener("click", () => {
+  saveHistory([]);
+  chatEl.innerHTML = "";
+  showWelcome();
+});
+
+function openSidebar() {
+  sidebarEl.classList.add("open");
+  sidebarBackdropEl.classList.add("open");
+}
+function closeSidebar() {
+  sidebarEl.classList.remove("open");
+  sidebarBackdropEl.classList.remove("open");
+}
+sidebarToggleBtn.addEventListener("click", () => {
+  sidebarEl.classList.contains("open") ? closeSidebar() : openSidebar();
+});
+sidebarBackdropEl.addEventListener("click", closeSidebar);
+sidebarCloseBtn.addEventListener("click", closeSidebar);
+
+langSelectEl.addEventListener("change", () => {
+  currentLang = langSelectEl.value;
+  localStorage.setItem(LANG_KEY, currentLang);
+  applyLang();
+});
+
+function applyLang() {
+  const s = strings[currentLang];
+  titleEl.innerHTML = s.title;
+  questionEl.placeholder = s.placeholder;
+  sendBtn.setAttribute("aria-label", s.send);
+  sidebarTitleEl.textContent = s.sidebarTitle;
+  sidebarSubtitleEl.textContent = s.sidebarSubtitle;
+  schemeSearchEl.placeholder = s.searchPlaceholder;
+  welcomeSubEl.textContent = s.subtitle;
+  welcomeCtaEl.textContent = s.welcomeCta;
+  welcomeChipsEl.innerHTML = "";
+  s.chips.forEach((chip) => {
+    const btn = document.createElement("button");
+    btn.className = "welcome-chip";
+    btn.textContent = chip;
+    btn.addEventListener("click", () => {
+      hideWelcome();
+      sendQuestion(chip);
+    });
+    welcomeChipsEl.appendChild(btn);
+  });
+  langSelectEl.value = currentLang;
+  if (!isRecording) setMicStatus(micMsg("start"));
+}
+
+welcomeCtaEl.addEventListener("click", () => {
+  questionEl.focus();
+});
+
+function addMessage(role, content) {
+  const wrap = document.createElement("div");
+  wrap.className = `msg ${role}`;
+
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.innerHTML = role === "bot" ? BOT_ICON_SVG : "You";
+  wrap.appendChild(avatar);
+
+  const body = document.createElement("div");
+  body.className = "msg-body";
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  if (content) bubble.textContent = content;
+  body.appendChild(bubble);
+  wrap.appendChild(body);
+
+  chatEl.appendChild(wrap);
+  chatEl.scrollTop = chatEl.scrollHeight;
+  return { wrap, body, bubble };
+}
+
+function addCitations(bodyEl, citations) {
+  const s = strings[currentLang];
+  if (!citations || citations.length === 0) return;
+  const box = document.createElement("div");
+  box.className = "citations";
+
+  // Group consecutive-by-scheme citations so the (long, bilingual) scheme
+  // name is shown once per scheme instead of once per chunk -- most
+  // questions retrieve several chunks from the same source PDF.
+  const groups = [];
+  for (const c of citations) {
+    const last = groups[groups.length - 1];
+    if (last && last.scheme_id === c.scheme_id) {
+      last.items.push(c);
+    } else {
+      groups.push({
+        scheme_id: c.scheme_id,
+        state: c.state,
+        name_en: c.name_en,
+        name_local: c.name_local,
+        items: [c],
+      });
+    }
+  }
+
+  groups.forEach((g) => {
+    const div = document.createElement("div");
+    div.className = `citation state-${g.state.replace(/\s+/g, "-")}`;
+    const quotesHtml = g.items
+      .map(
+        (c) => `
+      <div class="quote">"${c.quote.slice(0, 300)}${c.quote.length > 300 ? "..." : ""}"</div>
+      <div>${s.page} ${c.page} · <a href="${c.source_url}" target="_blank" rel="noopener">${c.pdf_file}</a></div>
+    `
+      )
+      .join("");
+    const localName = g.name_local ? ` / ${g.name_local}` : "";
+    div.innerHTML = `<div class="scheme-name">${g.state} · ${g.name_en}${localName}</div>${quotesHtml}`;
+    box.appendChild(div);
+  });
+
+  bodyEl.appendChild(box);
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+
+let isSending = false;
+
+async function sendQuestion(overrideText) {
+  if (isSending) return;
+  const question = (overrideText !== undefined ? overrideText : questionEl.value).trim();
+  if (!question) return;
+
+  isSending = true;
+  hideWelcome();
+  addMessage("user", question);
+  appendToHistory({ role: "user", content: question });
+  questionEl.value = "";
+  localStorage.removeItem(DRAFT_KEY);
+  sendBtn.disabled = true;
+
+  const { body: loadingBody, bubble: loadingBubble } = addMessage("bot", "");
+  loadingBubble.innerHTML = '<span class="typing-dots"><span></span><span></span><span></span></span>';
+
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, language: currentLang }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    loadingBubble.classList.remove("loading");
+    loadingBubble.textContent = data.answer;
+    addCitations(loadingBody, data.citations);
+    appendToHistory({ role: "bot", content: data.answer, citations: data.citations });
+  } catch (err) {
+    loadingBubble.textContent = strings[currentLang].error;
+    loadingBubble.classList.add("error");
+    console.error(err);
+  } finally {
+    sendBtn.disabled = false;
+    isSending = false;
+  }
+}
+
+sendBtn.addEventListener("click", () => sendQuestion());
+questionEl.addEventListener("keydown", (e) => {
+  // Ignore Enter presses that are confirming IME composition (common when
+  // typing Hindi via a transliteration/phonetic keyboard) -- otherwise the
+  // same Enter press both confirms the word and submits the question,
+  // firing sendQuestion twice or more for one message.
+  if (e.isComposing || e.keyCode === 229) return;
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendQuestion();
+  }
+});
+
+function replayHistory() {
+  const history = loadHistory();
+  if (history.length > 0) hideWelcome();
+  for (const entry of history) {
+    if (entry.role === "user") {
+      addMessage("user", entry.content);
+    } else {
+      const { body } = addMessage("bot", entry.content);
+      addCitations(body, entry.citations);
+    }
+  }
+}
+
+questionEl.addEventListener("input", () => {
+  localStorage.setItem(DRAFT_KEY, questionEl.value);
+});
+
+/* ---------- Voice input ---------- */
+let isRecording = false;
+let mediaRecorder = null;
+let recordedChunks = [];
+
+function micMsg(key) {
+  return (strings[currentLang] || strings.en).mic[key];
+}
+
+function setMicStatus(text, isError) {
+  micStatusEl.textContent = text || "";
+  micStatusEl.classList.toggle("error", !!isError);
+}
+
+async function startRecording() {
+  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+    setMicStatus(micMsg("unsupported"), true);
+    return;
+  }
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (err) {
+    setMicStatus(micMsg("denied"), true);
+    console.error(err);
+    return;
+  }
+
+  const mimeType = ["audio/webm", "audio/ogg", "audio/mp4"].find(
+    (t) => window.MediaRecorder.isTypeSupported && window.MediaRecorder.isTypeSupported(t)
+  );
+  recordedChunks = [];
+  mediaRecorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+
+  mediaRecorder.addEventListener("dataavailable", (e) => {
+    if (e.data.size > 0) recordedChunks.push(e.data);
+  });
+  mediaRecorder.addEventListener("stop", () => {
+    stream.getTracks().forEach((t) => t.stop());
+    handleRecordingStop(mediaRecorder.mimeType || mimeType || "audio/webm");
+  });
+
+  mediaRecorder.start();
+  isRecording = true;
+  micBtn.classList.add("recording");
+  setMicStatus(micMsg("recording"));
+}
+
+function stopRecording() {
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
+    mediaRecorder.stop();
+  }
+  isRecording = false;
+  micBtn.classList.remove("recording");
+}
+
+async function handleRecordingStop(mimeType) {
+  if (recordedChunks.length === 0) {
+    setMicStatus(micMsg("noSpeech"), true);
+    return;
+  }
+  const blob = new Blob(recordedChunks, { type: mimeType });
+  setMicStatus(micMsg("transcribing"));
+  micBtn.disabled = true;
+
+  try {
+    const form = new FormData();
+    form.append("audio", blob, "question.webm");
+    form.append("language", currentLang);
+    const res = await fetch(`${API_BASE}/transcribe`, { method: "POST", body: form });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!data.transcript) {
+      setMicStatus(micMsg("noSpeech"), true);
+      return;
+    }
+    // Answers always come back in the language the user picked from the
+    // dropdown (sent as `language` on /query below) -- we don't switch the
+    // UI language based on what Gemini detected the speech to be, since the
+    // person explicitly chose which language to converse in.
+    setMicStatus("");
+    hideWelcome();
+    sendQuestion(data.transcript);
+  } catch (err) {
+    setMicStatus(strings[currentLang].error, true);
+    console.error(err);
+  } finally {
+    micBtn.disabled = false;
+  }
+}
+
+micBtn.addEventListener("click", () => {
+  if (isRecording) {
+    stopRecording();
+  } else {
+    startRecording();
+  }
+});
+
+async function loadSchemeSidebar() {
+  try {
+    const res = await fetch(`${API_BASE}/schemes`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const schemes = await res.json();
+
+    const byState = {};
+    for (const s of schemes) {
+      (byState[s.state] = byState[s.state] || []).push(s);
+    }
+    const orderedStates = [
+      ...STATE_ORDER.filter((s) => byState[s]),
+      ...Object.keys(byState).filter((s) => !STATE_ORDER.includes(s)),
+    ];
+
+    schemeListEl.innerHTML = "";
+    for (const state of orderedStates) {
+      const group = document.createElement("div");
+      group.className = "state-group";
+      const colorVar = STATE_COLOR_VAR[state] || "var(--muted)";
+      group.innerHTML = `<div class="state-group-title"><span class="state-dot" style="background:${colorVar};color:${colorVar}"></span>${state}</div>`;
+      for (const scheme of byState[state]) {
+        const pill = document.createElement("button");
+        pill.className = "scheme-pill";
+        pill.innerHTML = `${scheme.name_en}<span class="category-badge">${scheme.category}</span>`;
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".scheme-pill.selected").forEach((p) => p.classList.remove("selected"));
+          pill.classList.add("selected");
+          closeSidebar();
+          hideWelcome();
+          sendQuestion(strings[currentLang].askAbout(scheme.name_en));
+        });
+        group.appendChild(pill);
+      }
+      schemeListEl.appendChild(group);
+    }
+    filterSchemeList();
+  } catch (err) {
+    schemeListEl.innerHTML = `<div class="sidebar-empty">${strings[currentLang].sidebarEmpty}</div>`;
+    console.error(err);
+  }
+}
+
+function filterSchemeList() {
+  const query = schemeSearchEl.value.trim().toLowerCase();
+  let anyVisible = false;
+
+  document.querySelectorAll(".state-group").forEach((group) => {
+    let groupHasVisible = false;
+    group.querySelectorAll(".scheme-pill").forEach((pill) => {
+      const matches = !query || pill.textContent.toLowerCase().includes(query);
+      pill.classList.toggle("hidden", !matches);
+      if (matches) groupHasVisible = true;
+    });
+    group.classList.toggle("hidden", !groupHasVisible);
+    if (groupHasVisible) anyVisible = true;
+  });
+
+  let noResultsEl = document.getElementById("scheme-no-results");
+  if (!anyVisible && query) {
+    if (!noResultsEl) {
+      noResultsEl = document.createElement("div");
+      noResultsEl.id = "scheme-no-results";
+      noResultsEl.className = "sidebar-empty";
+      schemeListEl.appendChild(noResultsEl);
+    }
+    noResultsEl.textContent = strings[currentLang].noResults;
+  } else if (noResultsEl) {
+    noResultsEl.remove();
+  }
+}
+
+schemeSearchEl.addEventListener("input", filterSchemeList);
+
+currentLang = localStorage.getItem(LANG_KEY) || "en";
+applyLang();
+replayHistory();
+questionEl.value = localStorage.getItem(DRAFT_KEY) || "";
+loadSchemeSidebar();
+</script>
+</body>
+</html>
